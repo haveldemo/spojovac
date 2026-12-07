@@ -56,6 +56,8 @@ export default {
     const m = /^\/mcp\/([A-Za-z0-9_-]{20,200})\/?$/.exec(path);
     if (!m) return plain(404);
     if (token.length < 32) return plain(503, "Spojovač není nastaven: chybí tajný klíč MCP_URL_TOKEN (min. 32 znaků).");
+    // Ukázkový klíč z návodu je veřejný – s ním se Spojovač nespustí.
+    if (/zmente|change-?me|example|priklad/i.test(token)) return plain(503, "MCP_URL_TOKEN je ukázková hodnota z návodu – nastavte vlastní tajný klíč (Worker → Settings → Variables and Secrets).");
     if (!sameSecret(m[1], token)) return plain(404);
 
     let st: State;
