@@ -1,0 +1,74 @@
+# ============================================================================
+#  EXPOSE CONFIG – co smí Claude z aplikace vidět a co v ní smí dělat
+#  Toto je JEDINÝ soubor, který se mění pro každou aplikaci (+ případně adaptér).
+# ============================================================================
+
+server:
+  name: ukazka
+  title: "Ukázka – sportovní databáze"
+  version: 1.0.0
+  # Úroveň: 0 = veřejná data bez přihlášení · 1 = čtení dat uživatele (nutná auth)
+  #         2 = + vytváření a úpravy       · 3 = + mazání / nevratné akce
+  level: 2
+  # public_url: https://mcp.mojeapp.cz/mcp     # nutné pro OAuth
+  instructions: >
+    Server zpřístupňuje sportovce a jejich tréninky. Nejdřív hledej (search_*),
+    detail načítej přes get_*. Pokud si nejsi jistý, co je k dispozici, zavolej
+    describe_exposed_data. Osobní údaje jsou záměrně maskované – nepokoušej se je odvodit.
+
+auth:
+  mode: api_key            # none | api_key | oauth
+  api_key_header: x-api-key
+  api_key_env: MCP_API_KEY
+  # oauth:
+  #   issuer: https://auth.mojeapp.cz
+  #   jwks_uri: https://auth.mojeapp.cz/.well-known/jwks.json
+  #   audience: https://mcp.mojeapp.cz/mcp
+  #   scopes: [mcp.read]
+  #   write_scope: mcp.write
+
+policy:
+  default_visibility: hide        # pole, která konfigurace nezmíní → SKRYTÁ (bezpečný výchozí stav)
+  deny_field_patterns:            # vždy skryto, nejde přebít ani u entity
+    - "pass|heslo|token|secret|api_?key"
+    - "rodne_?cislo|iban|cislo_?uctu|card|karta"
+    - "zdravot|diagnoz|health"
+  mask_field_patterns: ["e_?mail", "telefon|phone"]
+  pii_detection: mask             # off | mask | hide – kontrola HODNOT (e-mail, telefon, RČ, IBAN, karta) i v povolených polích
+  max_items: 50
+  max_response_chars: 20000       # ochrana kontextu Clauda
+  audit_log: true
+
+entities:
+  # ---- Varianta A: pole vyjmenovaná ručně (doporučeno pro produkci) ----
+  - name: sportovci
+    title: Sportovci
+    description: Evidence sportovců – sport, kategorie, oddíl a osobní rekord.
+    id_field: id
+    source: { type: json, path: "data/demo.json#athletes" }
+    # source:                                    # skutečná aplikace přes REST:
+    #   type: rest
+    #   base_url: https://api.mojeapp.cz
+    #   list_path: /v1/athletes
+    #   get_path: /v1/athletes/{id}
+    #   items_key: data
+    #   headers_from_env: { Authorization: APP_API_TOKEN }
+    fields:
+      id:              { visible: show, description: ID sportovce }
+      jmeno:           { visible: show, description: Celé jméno, searchable: true }
+      sport:           { visible: show, description: Sport, filterable: true }
+      kategorie:       { visible: show, description: "junior / senior", filterable: true }
+      oddil:           { visible: show, description: Oddíl, filterable: true }
+      osobni_rekord:   { visible: show, description: Nejlepší výkon, writable: true }
+      email:           { visible: mask, description: E-mail (maskovaný) }
+      telefon:         { visible: hide }
+      # rodne_cislo, zdravotni_omezeni – nezmíněno → skryto (a navíc v deny)
+    operations: [search, get, update]
+
+  # ---- Varianta B: automatické rozpoznání (rychlý start, jen čtení) ----
+  - name: treninky
+    title: Tréninky
+    description: Záznamy tréninků – datum, typ, objem v km, RPE (1–10), poznámka.
+    source: { type: json, path: "data/demo.json#trainings" }
+    fields: auto
+    operations: [search, get]

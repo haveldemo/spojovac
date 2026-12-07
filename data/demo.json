@@ -1,0 +1,90 @@
+{
+ "athletes": [
+  {
+   "id": "a1",
+   "jmeno": "Petra Nováková",
+   "sport": "plavání",
+   "kategorie": "senior",
+   "oddil": "PK Vltava Praha",
+   "email": "petra.novakova@example.cz",
+   "telefon": "+420 731 222 111",
+   "rodne_cislo": "985512/1234",
+   "zdravotni_omezeni": "astma",
+   "osobni_rekord": "2:08.40 (200 VZ)"
+  },
+  {
+   "id": "a2",
+   "jmeno": "Jan Dvořák",
+   "sport": "atletika",
+   "kategorie": "junior",
+   "oddil": "PK Vltava Praha",
+   "email": "jan.dvorak@example.cz",
+   "telefon": "+420 602 333 444",
+   "rodne_cislo": "060101/1235",
+   "zdravotni_omezeni": "",
+   "osobni_rekord": "3:41.2 (1500 m)"
+  },
+  {
+   "id": "a3",
+   "jmeno": "Eva Svobodová",
+   "sport": "plavání",
+   "kategorie": "junior",
+   "oddil": "TJ Plzeň",
+   "email": "eva.s@example.cz",
+   "telefon": "+420 777 888 999",
+   "rodne_cislo": "075801/2222",
+   "zdravotni_omezeni": "po operaci kolene",
+   "osobni_rekord": "58.90 (100 VZ)"
+  },
+  {
+   "id": "a4",
+   "jmeno": "Tomáš Černý",
+   "sport": "biatlon",
+   "kategorie": "senior",
+   "oddil": "SK Liberec",
+   "email": "t.cerny@example.cz",
+   "telefon": "+420 608 111 222",
+   "rodne_cislo": "950303/3333",
+   "zdravotni_omezeni": "",
+   "osobni_rekord": "—"
+  }
+ ],
+ "trainings": [
+  {
+   "id": "t1",
+   "sportovec_id": "a1",
+   "datum": "2026-12-01",
+   "typ": "aerobní",
+   "objem_km": 5.2,
+   "rpe": 6,
+   "poznamka": "dobrý pocit"
+  },
+  {
+   "id": "t2",
+   "sportovec_id": "a1",
+   "datum": "2026-12-02",
+   "typ": "intervaly",
+   "objem_km": 4.0,
+   "rpe": 8,
+   "poznamka": "zavolat trenérovi na +420 731 000 999"
+  },
+  {
+   "id": "t3",
+   "sportovec_id": "a2",
+   "datum": "2026-12-02",
+   "typ": "tempo",
+   "objem_km": 12.0,
+   "rpe": 7,
+   "poznamka": ""
+  },
+  {
+   "id": "t4",
+   "sportovec_id": "a3",
+   "datum": "2026-12-03",
+   "typ": "regenerace",
+   "objem_km": 2.0,
+   "rpe": 3,
+   "poznamka": "koleno OK"
+  }
+ ]
+}

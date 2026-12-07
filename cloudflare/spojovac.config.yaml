@@ -1,0 +1,50 @@
+# Spojovač na Cloudflare – CO Claude uvidí. Ukázka: veřejná olympijská data (plavání 1896–2016), jen pro čtení.
+server:
+  name: spojovac-olympiada
+  title: "Spojovač – olympijské plavání 1896–2016"
+  version: 1.0.0
+  level: 1
+  instructions: >
+    Veřejná data o olympijských plaveckých startech 1896–2016. Jednotlivé starty hledej přes search_starty
+    (jméno, disciplína, země, rok), souhrny medailí podle zemí a let přes search_medaile_zemi.
+    Když nevíš, co je k dispozici, zavolej describe_exposed_data. Data jsou jen pro čtení.
+auth: { mode: url_token }
+policy:
+  default_visibility: hide
+  deny_field_patterns: ["pass|heslo|token|secret|api_?key", "rodne_?cislo|birth_?number|ssn|iban|cislo_?uctu|account|card|karta|cvv", "zdravot|diagnoz|health|medical|nemoc"]
+  mask_field_patterns: ["e_?mail", "telefon|phone|mobil", "adres|address|ulice"]
+  pii_detection: mask
+  max_items: 50
+entities:
+  - name: starty
+    title: Olympijské plavecké starty
+    description: Každý start plavce na olympijských hrách 1896–2016 – jméno, země, rok, disciplína, medaile.
+    id_field: id
+    source: { type: sql, driver: d1, binding: DB, table: starty }
+    fields:
+      id: { visible: show }
+      jmeno: { visible: show, searchable: true }
+      pohlavi: { visible: show, filterable: true }
+      vek: { visible: show }
+      tym: { visible: show, searchable: true }
+      zeme: { visible: show, filterable: true }
+      hry: { visible: show }
+      rok: { visible: show, filterable: true }
+      mesto: { visible: show, filterable: true }
+      disciplina: { visible: show, searchable: true, filterable: true }
+      medaile: { visible: show, filterable: true }
+    operations: [search, get]
+  - name: medaile_zemi
+    title: Medaile podle zemí
+    description: Souhrn medailových umístění plavců každé země na každých hrách (zlato, stříbro, bronz, celkem). Pozor – štafeta se počítá za každého člena zvlášť.
+    id_field: id
+    source: { type: sql, driver: d1, binding: DB, table: medaile_zemi, order_by: rok }
+    fields:
+      id: { visible: show }
+      zeme: { visible: show, filterable: true, searchable: true }
+      rok: { visible: show, filterable: true }
+      zlato: { visible: show }
+      stribro: { visible: show }
+      bronz: { visible: show }
+      celkem: { visible: show }
+    operations: [search, get]

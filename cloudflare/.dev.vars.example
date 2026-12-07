@@ -1,0 +1,2 @@
+# Tajný klíč, který bude součástí adresy pro Clauda (min. 32 znaků, jen písmena, číslice, - a _).
+MCP_URL_TOKEN=zmente-na-dlouhy-nahodny-retezec-alespon-32-znaku

@@ -1,0 +1,43 @@
+{
+  "name": "mcp-brana",
+  "version": "1.0.0",
+  "description": "Spojovač: zdarma napojí aplikaci na Clauda jen pro čtení a přesně určí, co Claude vidí",
+  "main": "index.js",
+  "scripts": {
+    "test": "tsx test/smoke.ts",
+    "dev": "tsx src/server.ts",
+    "start": "node dist/server.js",
+    "build": "tsc",
+    "discover": "tsx src/discover.ts",
+    "typecheck": "tsc --noEmit",
+    "test:db": "tsx test/databaze.ts",
+    "zkontroluj": "tsx src/zkontroluj.ts",
+    "navrh": "tsx src/navrh.ts",
+    "adresa": "tsx src/adresa.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "jose": "^6.3.0",
+    "mysql2": "^3.26.1",
+    "pg": "^8.23.1",
+    "qrcode": "^1.5.4",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^26.6.11",
+    "@types/pg": "^8.23.1",
+    "@types/qrcode": "^1.5.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

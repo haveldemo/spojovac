@@ -1,0 +1,15 @@
+// Spojovač na Cloudflare Workers – nastavení pro nasazení.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "spojovac",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // Databáze s daty, která Claude smí číst. Tlačítko „Deploy to Cloudflare“ ji vytvoří samo.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "spojovac-data", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  // Nastavení „co Claude vidí“ se přibalí jako text.
+  "rules": [{ "type": "Text", "globs": ["**/*.yaml"], "fallthrough": true }]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="__CSRF__">
+<title>Spojovač – průvodce</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Spojovač <span>pro Clauda</span></h1>
+  <p class="lead">Napoj svá data na Clauda – jen pro čtení, citlivé údaje zůstanou skryté.</p>
+  <ol class="steps" id="steps">
+    <li data-s="1">Zdroj dat</li><li data-s="2">Tabulky</li><li data-s="3">Co Claude uvidí</li><li data-s="4">Adresa pro Clauda</li>
+  </ol>
+</header>
+
+<main>
+  <section id="current" hidden class="card ok"></section>
+
+  <section id="s1" class="card">
+    <h2>1. Odkud jsou data?</h2>
+    <div class="choices">
+      <label><input type="radio" name="kind" value="file" checked> Soubor <small>SQLite, CSV, JSON ze složky „data“</small></label>
+      <label><input type="radio" name="kind" value="postgres"> PostgreSQL</label>
+      <label><input type="radio" name="kind" value="mysql"> MySQL / MariaDB</label>
+    </div>
+    <div id="f-file">
+      <label>Soubor <select id="file"></select></label>
+      <p class="hint">Soubor nahraj do složky <code>data</code> vedle brány a obnov stránku.</p>
+    </div>
+    <div id="f-db" hidden>
+      <div class="grid">
+        <label>Adresa serveru <input id="host" placeholder="např. db.mojeapp.cz" autocomplete="off"></label>
+        <label>Port <input id="port" inputmode="numeric" placeholder="výchozí"></label>
+        <label>Databáze <input id="database" autocomplete="off"></label>
+        <label>Uživatel <input id="user" autocomplete="off"></label>
+        <label>Heslo <input id="password" type="password" autocomplete="new-password"></label>
+        <label class="inline"><input id="ssl" type="checkbox"> Šifrované spojení (SSL)</label>
+      </div>
+      <p class="hint">Doporučení: založ v databázi <b>uživatele jen pro čtení</b>. Brána sama nikdy nezapisuje, ale dvojitá pojistka je lepší.
+        Databáze na tomto počítači má adresu <code>host.docker.internal</code>.</p>
+    </div>
+    <button id="b-connect">Připojit</button>
+    <p class="err" id="e1"></p>
+  </section>
+
+  <section id="s2" class="card" hidden>
+    <h2>2. Které tabulky?</h2>
+    <p class="hint">Vyber jen to, co Claude opravdu potřebuje. (Spojené pohledy – „views“ – fungují také.)</p>
+    <div id="tables"></div>
+    <button id="b-tables">Pokračovat</button>
+    <p class="err" id="e2"></p>
+  </section>
+
+  <section id="s3" class="card" hidden>
+    <h2>3. Co Claude uvidí?</h2>
+    <p class="hint"><span class="b lock">🔒 citlivé</span> hesla, rodná čísla, účty, zdraví – zamčeno, Claude je nikdy neuvidí.
+      <span class="b pers">👤 osobní</span> e-mail, telefon, adresa – předem vypnuto; když zapneš, Claude uvidí jen zamaskovanou podobu.</p>
+    <label>Název pro Clauda <input id="title" placeholder="např. Plavecké výsledky"></label>
+    <div id="fields"></div>
+    <button id="b-save">Uložit a vytvořit adresu</button>
+    <p class="err" id="e3"></p>
+  </section>
+
+  <section id="s4" class="card" hidden>
+    <h2>4. Hotovo – adresa pro Clauda</h2>
+    <div id="result"></div>
+  </section>
+</main>
+<footer>Spojovač je zdarma a jen pro čtení. Průvodce běží pouze na tomto počítači.</footer>
+<script src="/app.js"></script>
+</body>
+</html>

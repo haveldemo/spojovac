@@ -1,0 +1,37 @@
+{
+  "name": "spojovac-cloudflare",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spojovač na Cloudflare Workers: zdarma napojí data na Clauda jen pro čtení",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate": "wrangler d1 migrations apply DB --remote",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "deploy": "npm run db:migrate && wrangler deploy",
+    "typecheck": "tsc --noEmit"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "Databáze D1 s daty, která Claude smí číst (ukázka: olympijské plavání)."
+      },
+      "MCP_URL_TOKEN": {
+        "description": "Tajný klíč, který bude součástí adresy pro Clauda. Vložte dlouhý náhodný řetězec (min. 32 znaků) – např. vygenerovaný správcem hesel."
+      }
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.4.0",
+    "pg": "^8.23.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/pg": "^8.23.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.171.1"
+  }
+}
